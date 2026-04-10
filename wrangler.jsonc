@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: mustapan-backend-api
+    runtime: node
+    plan: starter
+    rootDir: backend-api
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 24.14.0

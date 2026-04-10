@@ -1,0 +1,94 @@
+# MUSTAPAN Backend API
+
+Backend REST listo para producción sobre tu proyecto actual de Supabase.
+
+## Qué resuelve hoy
+
+- Login por `username + pin` usando Supabase Auth.
+- Validación del perfil y rol en `profiles`.
+- API REST para `auth`, `catalog`, `operations`, `orders`, `sales` y `dashboard`.
+- Uso de las RPCs `create_sale`, `update_order_status` y `close_cash_session`.
+
+## Variables necesarias
+
+Copia `.env.example` a `.env` y completa:
+
+- `SUPABASE_URL`
+- `SUPABASE_ANON_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `SUPABASE_PIN_SUFFIX`
+- `SUPABASE_EMAIL_DOMAIN`
+- `APP_ORIGIN`
+
+## Desarrollo local
+
+```bash
+npm install
+npm run dev
+```
+
+Health check:
+
+```bash
+GET /health
+```
+
+## Deploy rápido
+
+### Cloudflare Workers
+
+1. Instala dependencias:
+
+```bash
+npm install
+```
+
+2. Copia `.dev.vars.example` a `.dev.vars` para pruebas locales.
+3. Carga los secretos reales en Cloudflare:
+
+```bash
+wrangler secret put SUPABASE_URL
+wrangler secret put SUPABASE_ANON_KEY
+wrangler secret put SUPABASE_SERVICE_ROLE_KEY
+```
+
+4. Ajusta `APP_ORIGIN` en `wrangler.jsonc` con tu dominio de Pages.
+5. Publica:
+
+```bash
+npm run cf:deploy
+```
+
+El entrypoint de Cloudflare ya está en `src/worker.js`.
+
+### Render
+
+1. Usa `backend-api` como Root Directory.
+2. Build command: `npm install`
+3. Start command: `npm start`
+4. Carga las variables del `.env`.
+
+### Railway
+
+- Funciona con la misma carpeta y las mismas variables.
+
+## Requisito previo
+
+Debe existir tu esquema de Supabase ya aplicado:
+
+1. `mustapan_schema_v3_fixed.sql`
+2. `mustapan_policies_v3.sql`
+3. `mustapan_backend_hardening_patch.sql`
+
+## Sincronización con frontend
+
+Para que frontend y backend queden sincronizados en Cloudflare:
+
+- Publica el frontend en Cloudflare Pages.
+- Publica esta API en Cloudflare Workers.
+- Usa el dominio del frontend en `APP_ORIGIN`.
+- Apunta el frontend a la URL final del Worker, por ejemplo:
+
+```js
+const API_BASE = 'https://mustapan-backend-api.<tu-subdominio>.workers.dev';
+```
