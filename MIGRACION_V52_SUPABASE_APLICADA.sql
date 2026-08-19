@@ -1,0 +1,4 @@
+-- V52 ya aplicada en Supabase.
+-- Tablas: staff_beneficiaries, staff_benefit_rules, staff_consumptions, staff_consumption_items.
+-- RPC: phase52_staff_benefits_snapshot, phase52_register_staff_consumption, phase52_upsert_staff_beneficiary, phase52_production_reconciliation.
+-- Las reglas de Carlos (Burro), Señora Carmen y Señor Oscar ya están cargadas.

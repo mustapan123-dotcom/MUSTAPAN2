@@ -1,0 +1,42 @@
+MUSTAPAN V29 — SEGURIDAD + CAJA + LOGIN FLUIDO
+Build: 20260812-seguridad-caja-login-v29
+
+CAMBIOS YA APLICADOS EN SUPABASE
+- anon: 0 privilegios directos sobre tablas public.
+- RPC internos SECURITY DEFINER: sin EXECUTE anónimo, salvo una excepción temporal de login antiguo.
+- phase11_list_open_cash_sessions: authenticated=SI, anon=NO.
+- phase11_list_cash_assignable_users: authenticated=SI, anon=NO.
+- phase15_enforce_midnight_cash_boundary: authenticated=SI, anon=NO.
+- recetas/costos secretos continúan sin acceso anónimo.
+- schema private continúa sin USAGE para anon/authenticated.
+
+ERROR DE CAJA
+La app verifica que exista una sesión Supabase autenticada antes de consultar
+las cajas. Si recibe un error de permisos/token, refresca el JWT y reintenta
+una sola vez. Ya no debe aparecer el error crudo de permission denied por una
+carrera de sesión.
+
+LOGIN V29
+- Ya no consulta get_login_profiles para mostrar empleados públicamente.
+- En un navegador nuevo se solicita primero el nombre de usuario.
+- Después de una autenticación válida, el dispositivo puede guardar SOLO
+  nombre/usuario de empleados para mostrar tarjetas cómodas en ese mismo equipo.
+- No se guardan PINs en esa caché.
+- Administradores/superadmin no se publican en la pantalla normal.
+- Si una cuenta administrativa se intenta por la entrada de empleado, se cierra
+  inmediatamente la sesión Auth antes de mostrar el error.
+
+TECLADO PIN
+- pointerdown inmediato en vez de onclick.
+- touch-action:none en teclas.
+- animación reducida de 110 ms a 45 ms.
+- flash directo sobre una sola tecla en vez de recorrer 12 botones.
+- admite pulsaciones rápidas consecutivas sin esperar la animación.
+
+ÚLTIMO CANDADO
+La función get_login_profiles sigue anónima SOLO para que la versión anterior
+no quede bloqueada mientras publicas V29. V29 no la usa. Después de sustituir
+la publicación, se puede revocar sin afectar el nuevo login.
+
+PUBLICACIÓN
+Sustituye COMPLETAMENTE los archivos de la versión anterior.

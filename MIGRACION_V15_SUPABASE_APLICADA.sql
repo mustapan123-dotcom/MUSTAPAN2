@@ -1,0 +1,15 @@
+-- MUSTAPAN V15
+-- Esta migración ya fue aplicada al proyecto Supabase lxokbpkqypvcqilkceis.
+-- Se incluye para auditoría y recuperación.
+--
+-- Funciones instaladas:
+-- public.phase15_enforce_midnight_cash_boundary(timestamptz)
+-- public.phase15_superadmin_rollover_to_mixed(uuid,text,text)
+--
+-- Controles instalados:
+-- trigger phase15_sales_cash_day_guard on public.sales
+-- trigger phase15_expenses_cash_day_guard on public.expenses
+-- cron mustapan_midnight_cash_close = 0 4 * * * (00:00 Venezuela)
+--
+-- La definición íntegra quedó registrada en las migraciones del proyecto Supabase.
+select 'MUSTAPAN V15 migration already applied' as status;

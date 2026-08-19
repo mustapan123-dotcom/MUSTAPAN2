@@ -1,0 +1,4 @@
+-- V51 aplicada en Supabase.
+-- Gestión de participantes de caja activa: solo superadmin.
+-- Varias cajas activas simultáneas, con un usuario máximo en una caja activa.
+-- opened_by preservado como histórico.

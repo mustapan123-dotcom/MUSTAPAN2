@@ -1,0 +1,71 @@
+MUSTAPAN V52 — CONSUMO DE PERSONAL + COLORES DE PAGO
+Compilación: 20260819-consumo-personal-colores-pago-v52
+
+NUEVO: 👷 TRABAJADORES / CONSUMO DE PERSONAL
+No es un método de pago contable. En Caja aparece junto a Fiado y métodos de cobro para acceso rápido, pero el servidor lo registra como internal_use.
+
+FLUJO
+1. La cajera agrega al carrito el producto que el trabajador se lleva.
+2. Selecciona 👷 Trabajadores.
+3. MUSTAPAN consulta Supabase y muestra únicamente quién puede retirar ese carrito hoy.
+4. Selecciona la persona.
+5. Supabase valida cuota/día, caja activa y stock.
+6. Se descuenta el inventario y se guarda nombre, cajero, fecha, valor comercial y productos.
+
+PRECONFIGURADOS
+Carlos (Burro):
+- Lunes: 1 Bolsa de pan francés.
+- Sábado: 1 Bolsa de pan francés.
+- Domingo, martes, miércoles, jueves y viernes: 5 panes franceses detallados.
+
+Señora Carmen:
+- 5 panes franceses detallados todos los días.
+
+Señor Oscar:
+- 5 panes franceses detallados todos los días.
+
+CONTROL DE CUOTA
+La cantidad es un máximo diario. Si retira una parte, solo queda disponible el saldo del día. El servidor impide exceder el beneficio.
+
+INVENTARIO
+- Una bolsa entregada resta 1 bolsa y registra internal_use.
+- Los panes detallados consumen primero unidades sueltas.
+- Si faltan sueltos, MUSTAPAN abre automáticamente la cantidad mínima de bolsas necesaria.
+- La apertura de bolsa NO se registra como una segunda salida física, evitando doble descuento.
+
+PRODUCCIÓN
+La conciliación V52 distingue ahora:
+- vendido + fiado;
+- consumo de personal;
+- merma;
+- existencia restante.
+El disponible físico vuelve a representar inicial + producción aunque existan usos internos.
+
+HISTORIAL Y STOCK GENERAL
+Los consumos de personal aparecen como 👷 PERSONAL y también en movimientos recientes de Stock General.
+
+CONFIGURACIÓN — SOLO SUPERADMIN
+⚙️ Configuración → 👷 Consumo de personal
+Permite crear trabajadores y editar nombre, alias y beneficio de cada día.
+
+COLORES DE PAGO
+Cada método tiene un color distintivo en Caja, Historial y tarjetas de ventas:
+- Efectivo USD: verde.
+- Efectivo Bs: verde esmeralda.
+- Pago Móvil: azul.
+- Zelle: violeta.
+- Binance: amarillo/dorado.
+- Débito: turquesa.
+- Crédito: rosado/magenta.
+- Biopago: naranja.
+- Fiado: ROJO.
+- Consumo de personal: marrón/dorado.
+
+SEGURIDAD
+- Las reglas se validan en Supabase, no solo en el teléfono.
+- Registrar consumo requiere usuario activo y caja activa asignada.
+- No funciona offline deliberadamente para evitar exceder cuotas desde dos teléfonos.
+- anon no puede ejecutar los RPC V52.
+
+BASE
+V52 parte de V51 y conserva multicaja, finanzas V50, conciliación física, fiados, clientes, PIN autorizado, PWA y demás funciones.

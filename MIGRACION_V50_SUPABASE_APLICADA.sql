@@ -1,0 +1,1 @@
+-- Aplicada en Supabase: phase50_production_financial_reconciliation + phase1_daily_dashboard con unidades físicas.

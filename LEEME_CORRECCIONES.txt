@@ -1,0 +1,10 @@
+MUSTAPAN — Dashboard V3 / Flujo de caja corregido
+
+Correcciones:
+1. El total en bolívares es ahora la fuente de verdad. El total USD se deriva del total exacto en Bs, evitando diferencias como 4.200 Bs vs 4.212 Bs.
+2. Los porcentajes de producción quedan limitados a 100% y la tarjeta Fase 1 concilia disponible, vendido, merma y existencia esperada.
+3. Las notificaciones aparecen arriba, debajo de la cabecera, y nunca cubren COBRAR.
+4. La barra flotante del carrito incluye una papelera visible para vaciarlo sin bajar al final.
+5. Se aumentó el identificador de compilación para evitar reutilizar la versión anterior en caché.
+
+IMPORTANTE: reemplaza todos los archivos al publicar, no solo index.html.

@@ -1,0 +1,18 @@
+-- MUSTAPAN V21 — MIGRACIÓN YA APLICADA EN SUPABASE
+-- Proyecto: lxokbpkqypvcqilkceis
+--
+-- Se corrigieron:
+-- 1. phase11_superadmin_force_close_cash_session
+-- 2. superadmin_force_close_cash_session_v1
+-- 3. phase15_superadmin_rollover_to_mixed
+--
+-- Las funciones ahora cumplen sessions_closed_completeness:
+-- forced_close = true
+-- closed_without_reconciliation = true
+-- count_performed = false
+-- forced_close_reason no vacío
+-- expected_usd y expected_bs no nulos
+--
+-- También se eliminó cualquier intento de escribir difference_usd y
+-- difference_bs, porque son columnas GENERATED ALWAYS.
+select 'MUSTAPAN V21 migration already applied' as status;

@@ -1,0 +1,11 @@
+-- MUSTAPAN V29 — ENDURECIMIENTO DE SEGURIDAD (APLICADO EN PRODUCCIÓN)
+-- Proyecto: lxokbpkqypvcqilkceis
+-- Fecha: 2026-08-12
+--
+-- Aplicado mediante migración: phase29_security_hardening_and_cash_rpc_permissions
+-- 1) anon quedó sin privilegios directos sobre tablas de public.
+-- 2) funciones SECURITY DEFINER internas perdieron EXECUTE de PUBLIC/anon.
+-- 3) RPC de caja tienen EXECUTE explícito solo para authenticated.
+-- 4) get_login_profiles queda TEMPORALMENTE abierto únicamente para no romper
+--    la versión anterior durante la sustitución del despliegue.
+--    V29 ya NO lo usa.
